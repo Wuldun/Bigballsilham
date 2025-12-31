@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>React Channel</title>
+  <style>
+    body {
+      background-color: #0f172a;
+      color: white;
+      font-family: sans-serif;
+      padding: 20px;
+    }
+
+    input, button {
+      padding: 8px;
+      margin: 5px 5px 5px 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>React Channel Generator</h2>
+  <input type="text" id="link" placeholder="Link Channel WhatsApp">
+  <input type="text" id="emoji" placeholder="Emoji (pisahkan dengan koma)">
+
+  <div class="btn-group">
+    <button onclick="generate()">Generate</button>
+    <button onclick="resetForm()">Reset</button>
+  </div>
+
+  <div class="status" id="status">Menunggu...</div>
+
+  <script>
+    async function generate() {
+      const link = document.getElementById("link").value.trim();
+      const emoji = document.getElementById("emoji").value.trim();
+      const status = document.getElementById("status");
+
+      if (!link || !emoji) {
+        status.textContent = "Mohon isi semua field.";
+        return;
+      }
+
+      try {
+const res = await fetch(`https://react.whyux-xec.my.id/api/rch?link=${encodeURIComponent(link)}&emoji=${encodeURIComponent(emoji)}`, {
+          headers: {
+            "x-api-key": "a9d9b6fbc33f60892d06b893036265d0f7d4fced44cc88c36d18e9876b6ce945"
+          }
+        });
+
+        const data = await res.json();
+
+        if (data.error) {
+          status.textContent = "Gagal";
+        } else {
+          status.textContent = `Berhasil dengan react: ${emoji}`;
+        }
+      } catch (err) {
+        status.textContent = "Gagal";
+      }
+    }
+
+    function resetForm() {
+      document.getElementById("link").value = "";
+      document.getElementById("emoji").value = "";
+      document.getElementById("status").textContent = "Menunggu...";
+    }
+  </script>
+</body>
+    </html>
